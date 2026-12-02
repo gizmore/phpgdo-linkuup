@@ -1,8 +1,8 @@
 <?php
 namespace GDO\LinkUUp;
 
-use Exception;
-use GDO\Core\Debug;
+use GDO\Core\GDO_DBException;
+use GDO\Core\Logger;
 use GDO\DB\Database;
 use GDO\User\GDO_User;
 use GDO\Websocket\Server\GWS_Commands;
@@ -11,14 +11,8 @@ use GDO\Websocket\Server\GWS_Commands;
 
 final class LUP_Websocket extends GWS_Commands
 {
-	/**
-	 * Timestamp of the last database keepalive attempt.
-	 *
-	 * The database abstraction exposes cumulative query time, not a
-	 * last-query timestamp.  Keeping the timer state here avoids touching
-	 * that shared abstraction and prevents a warning on every websocket tick.
-	 */
-	private ?float $lastKeepaliveAt = null;
+	private float $nextProbeAt = 0.0;
+	private bool $databaseUnavailable = false;
 
 	public function init() {}
 
@@ -35,25 +29,54 @@ final class LUP_Websocket extends GWS_Commands
 
 	public function timer()
 	{
-		LUP_Global::flushDogBacklogs();
 		$now = microtime(true);
-		if ($this->lastKeepaliveAt !== null && (($now - $this->lastKeepaliveAt) <= 60))
+		$db = Database::instance();
+		if ($now >= $this->nextProbeAt)
+		{
+			try
+			{
+				$db->queryRead('SELECT 1');
+			}
+			catch (GDO_DBException $e)
+			{
+				$this->scheduleReconnect($db, $e, $now);
+				return;
+			}
+			if ($this->databaseUnavailable)
+			{
+				Logger::logWebsocket('WebSocket database connection restored');
+			}
+			$this->databaseUnavailable = false;
+			$this->nextProbeAt = $now + 60;
+		}
+		if ($this->databaseUnavailable)
 		{
 			return;
 		}
-		$this->lastKeepaliveAt = $now;
-
 		try
 		{
-			# Keep mysql connection alive after one idle minute
-			$db = Database::instance();
-			$db->queryRead('SELECT 1 FROM DUAL');
+			LUP_Global::flushDogBacklogs();
 		}
-		catch (Exception $e)
+		catch (GDO_DBException $e)
 		{
-			Debug::exception_handler($e);
-			# Ignore failures
+			if (!in_array($e->errcode, [-1, 2006, 2013, 2055], true))
+			{
+				throw $e;
+			}
+			$this->scheduleReconnect($db, $e, $now);
 		}
+	}
+
+	private function scheduleReconnect(Database $db, GDO_DBException $error, float $now): void
+	{
+		// Release both the Database handle and the driver's cached connection.
+		$db->closeLink();
+		if (!$this->databaseUnavailable)
+		{
+			Logger::logWebsocket('WebSocket database unavailable (code ' . $error->errcode . ')');
+		}
+		$this->databaseUnavailable = true;
+		$this->nextProbeAt = $now + 5;
 	}
 
 // 	private function deliverQueryMessages(GDO_User $user)
