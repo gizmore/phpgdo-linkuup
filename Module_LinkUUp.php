@@ -241,6 +241,8 @@ final class Module_LinkUUp extends GDO_Module
 		$this->addCSS('css/lup-backend-atlas.css');
 		$this->addCSS('css/lup-scroll-adventure.css');
 		$this->addCSS('css/lup-scroll-finale.css');
+		$this->addCSS('css/lup-skyline.css');
+		$this->addJS('js/lup-skyline.js');
 	}
 
 	/**
