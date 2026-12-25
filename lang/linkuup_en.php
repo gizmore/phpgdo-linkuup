@@ -125,6 +125,11 @@ return [
 	'cfg_lup_graph_width' => 'Graph width in pixels',
 	'cfg_lup_graph_height' => 'Graph height in pixels',
 
+	'lup_notice_title' => 'Cookie note',
+	'lup_notice_text' => 'We only set necessary cookies so your session and sign-in work.',
+	'lup_notice_more' => 'More about privacy',
+	'btn_lup_notice_ok' => 'Got it',
+
 	'link_edit_room' => 'Edit room',
 	'link_edit_room_map' => 'Location Mapping',
 	'link_edit_room_workers' => 'Assign employees',

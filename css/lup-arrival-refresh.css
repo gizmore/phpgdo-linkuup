@@ -92,10 +92,6 @@ body.lup-arrival-refresh #page-content-wrapper > nav.navbar .navbar-toggler { mi
 .lup-place-label i { color:var(--lup-blue); }.place-cafe { left:0; top:22%; }.place-music { right:0; top:18%; }.place-culture { right:6%; bottom:20%; }
 .lup-place-center { position:absolute; left:45%; top:37%; color:var(--lup-blue); font-size:54px; text-shadow:0 8px 20px #0009; }
 .lup-place-caption { position:absolute; bottom:0; left:0; right:0; text-align:center; color:var(--lup-soft); font-size:13px; }
-.lup-arrival-refresh #gdo_dsgvo_panel { position:relative; z-index:1100; }
-.lup-arrival-refresh #gdo_dsgvo_panel .gdo_dsgvo_info { max-height:75dvh; overflow:auto; padding:24px; }
-body.lup-arrival-active.lup-arrival-refresh #gdo_dsgvo_panel .gdo_dsgvo_info p { font-size:15px; line-height:1.65; }
-body.lup-arrival-active.lup-arrival-refresh #gdo_dsgvo_panel #gdo-dsgvo-accept-button { min-height:44px; display:inline-flex; align-items:center; padding:12px 20px; background:#9bdfff; color:#0b1927; }
 @media(max-width:760px) {
  .lup-arrival-refresh .lup-arrival > section,.lup-arrival-refresh .lup-arrival > footer { padding:54px 22px; }
  .lup-arrival-refresh .lup-arrival .lup-arrival-hero { grid-template-columns:1fr; gap:12px; padding-top:26px; padding-bottom:36px; }
@@ -211,8 +207,6 @@ body.lup-arrival-refresh .lup-arrival-footer nav a { min-height:44px; border:0; 
 body.lup-arrival-refresh .lup-back-top i { transform:none; font-size:16px; }
 body.lup-arrival-refresh > footer { background:#10121d; border:0; }
 body.lup-arrival-refresh > footer #bottom { padding:8px 30px 28px; gap:24px; justify-content:center; }
-body.lup-arrival-active.lup-arrival-refresh #gdo_dsgvo_panel .gdo_dsgvo_info { background:#191c2af5; border-color:#a49acb44; }
-body.lup-arrival-active.lup-arrival-refresh #gdo_dsgvo_panel #gdo-dsgvo-accept-button { background:linear-gradient(110deg,#7a5cff,#2b9df4); color:#fff; }
 @media(min-width:761px) and (max-width:1100px) {
  .lup-destinations { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
  .lup-destinations::before { display:none; }

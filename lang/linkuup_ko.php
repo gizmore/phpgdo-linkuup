@@ -116,6 +116,11 @@ return [
 	'cfg_lup_city' => '어느 도시에 살고 있나요?',
 	'cfg_lup_graph_width' => '그래프 너비(픽셀)',
 	'cfg_lup_graph_height' => '그래프 높이(픽셀)',
+	'lup_notice_title' => '쿠키 안내',
+	'lup_notice_text' => '세션과 로그인에 꼭 필요한 쿠키만 사용합니다.',
+	'lup_notice_more' => '개인정보 처리방침 보기',
+	'btn_lup_notice_ok' => '확인',
+
 	'link_edit_room' => '편집실',
 	'link_edit_room_map' => '위치 매핑',
 	'link_edit_room_workers' => '직원 배정',

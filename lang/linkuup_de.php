@@ -138,6 +138,11 @@ return [
 	'cfg_lup_cuddle_range' => 'Cuddle-Reichweite in km',
 	'cfg_lup_wechall_flag1' => 'WeChall-Flag 1',
 
+	'lup_notice_title' => 'Hinweis zu Cookies',
+	'lup_notice_text' => 'Wir setzen nur notwendige Cookies, damit deine Sitzung und Anmeldung funktionieren.',
+	'lup_notice_more' => 'Mehr zum Datenschutz',
+	'btn_lup_notice_ok' => 'Verstanden',
+
 	'link_edit_room' => 'Raum bearbeiten',
 	'link_edit_room_map' => 'Location Mapping',
 	'link_edit_room_workers' => 'Mitarbeiter zuweisen',
