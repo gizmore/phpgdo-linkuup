@@ -667,7 +667,7 @@ html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page button.lup-c
 html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page button.lup-credit-pack[aria-pressed=true]{background:#1d3247;border-color:#a8c0d3;box-shadow:none}
 html.lup-backend-ui body.lup-backend #content-wrap.lup-credits-page .gdt-form:is(#form,.gdt-form),html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdo-operator-applications .gdt-form:is(#form,.gdt-form){background:#16283d;border-color:#36516b;box-shadow:none}
 html.lup-backend-ui body.lup-backend:not(.lup-arrival-active) #content-wrap .gdo-operator-applications .gdt-form:is(#form,.gdt-form) :is(input,textarea,select):not([type=submit]){background:#101b2d;color:#e5f1fa;border-color:#36516b}
-html.lup-backend-ui body.lup-backend #gdo_dsgvo_panel #gdo-dsgvo-accept-button,html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-primary,button[type=submit],input[type=submit],.lup-admin-action-primary){background:#1d3247;border-color:#36516b;color:#e5f1fa;box-shadow:none}
+html.lup-backend-ui body.lup-backend #content-wrap :is(.btn-primary,button[type=submit],input[type=submit],.lup-admin-action-primary){background:#1d3247;border-color:#36516b;color:#e5f1fa;box-shadow:none}
 
 /* Credits: one focused journey, using the existing LinkUUp navy palette. */
 html.lup-backend-ui body.lup-credits-focused #page-content-wrapper > nav.navbar { display:none; }

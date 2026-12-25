@@ -188,22 +188,6 @@ body.lup-arrival-active .lup-arrival-actions a:first-child {
   box-shadow:0 10px 24px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.08);
 }
 
-/* Necessary consent stays explicit, but no longer erases the first impression. */
-body.lup-arrival-active #gdo_dsgvo_panel .gdo_dsgvo_overlay { background:rgba(3,7,14,.46); backdrop-filter:blur(2px); }
-body.lup-arrival-active #gdo_dsgvo_panel .gdo_dsgvo_info {
-  width:min(680px,calc(100vw - 32px));
-  border:1px solid rgba(166,215,255,.28);
-  border-radius:18px;
-  background:rgba(14,23,39,.94);
-  box-shadow:0 24px 55px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06);
-}
-body.lup-arrival-active #gdo_dsgvo_panel .gdo_dsgvo_info p { color:#d6e5f7; font-size:13px; line-height:1.45; }
-body.lup-arrival-active #gdo_dsgvo_panel #gdo-dsgvo-accept-button { border-radius:10px; background:linear-gradient(135deg,#7aaef0,#7668d7); }
-@media (max-width:760px) {
-  body.lup-arrival-active #gdo_dsgvo_panel .gdo_dsgvo_info { right:14px; bottom:14px; left:14px; width:auto; padding:15px; border-radius:16px; transform:none; }
-  body.lup-arrival-active #gdo_dsgvo_panel .gdo_dsgvo_info p { margin:0 0 10px; font-size:12px; }
-  body.lup-arrival-active #gdo_dsgvo_panel #gdo-dsgvo-accept-button { min-height:38px; padding:9px 13px; }
-}
 
 /* Phone hero: the next action belongs close to the first view, even after the
  * optional explanation opens.  Let content grow naturally instead of reserving

@@ -22,7 +22,7 @@
 <p>You can revoke location permission in browser/device settings at any time; location-based features will then be limited. Withdrawal does not affect the lawfulness of processing before it. To request deletion of a previously stored position, contact info@linkuup.de. You can change profile visibility in settings and delete your own images and content in the app. You have rights of access, rectification, erasure, restriction, portability, objection and complaint. Contact <a href="mailto:info@linkuup.de">info@linkuup.de</a>; the competent supervisory authority at the controller's seat is the Lower Saxony Data Protection Authority, Prinzenstraße 5, 30159 Hannover, Germany.</p>
 
 <h2>5. Cookies and external links</h2>
-<p>Necessary session/security cookies are used for login and the service you request. Non-essential cookies or similar device access will only be used with required consent. Third-party map, website or social-media links open only when you choose them and are governed by the third party's privacy rules.</p>
+<p>Necessary session/security cookies are used for login and the service you request. Non-essential cookies or similar device access will only be used with required consent. Third-party map, website or social-media links open only when you choose them and are governed by the third party's privacy rules. On the map pages for venue operators, we load Google Maps only after you agree there. Google then receives your IP address and the map area shown.</p>
 
 <h2>6. No automated decisions</h2>
 <p>LinkUUp does not make automated decisions with legal or similarly significant effects about you. Technical location checking only determines whether the local-chat feature you select is available.</p>

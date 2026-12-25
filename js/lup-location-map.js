@@ -1,6 +1,6 @@
 "use strict";
 
-(function () {
+(async function () {
 	const config = window.LUP_LOCATION_MAP;
 	if (!config) { return; }
 
@@ -9,6 +9,17 @@
 	const selectedLabel = document.getElementById('lup-location-map-selected');
 	const saveButton = document.getElementById('lup-location-map-save');
 	const roomSearch = document.getElementById('room_search');
+	roomSearch?.addEventListener('gdo-completion', (event) => {
+		const id = Number(event.detail?.id);
+		if (!id || id === Number(config.selectedRoom)) { return; }
+		const url = new URL(window.location.href);
+		url.searchParams.set('room', String(id));
+		window.location.assign(url.toString());
+	});
+	if (canvas && window.GDO?.Maps?.load) {
+		if (status) { status.textContent = 'Die Karte lädt nach deiner Zustimmung.'; }
+		await GDO.Maps.load(canvas).catch(console.error);
+	}
 	if (!canvas || !window.google || !google.maps) {
 		if (status) { status.textContent = 'Google Maps konnte nicht geladen werden.'; }
 		return;
@@ -331,13 +342,6 @@
 		}, () => setStatus('Standortfreigabe fehlt – bitte Marker manuell setzen.'));
 	}
 
-	roomSearch?.addEventListener('gdo-completion', (event) => {
-		const id = Number(event.detail?.id);
-		if (!id || id === Number(config.selectedRoom)) { return; }
-		const url = new URL(window.location.href);
-		url.searchParams.set('room', String(id));
-		window.location.assign(url.toString());
-	});
 	let selectedID = Number(config.selectedRoom) || Number(new URLSearchParams(window.location.search).get('room')) || null;
 	let rememberedID = null;
 	try { rememberedID = Number(sessionStorage.getItem(sessionKey)); } catch (_) { /* private browser mode */ }
