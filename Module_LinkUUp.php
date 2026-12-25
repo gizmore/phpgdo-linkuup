@@ -102,7 +102,7 @@ final class Module_LinkUUp extends GDO_Module
 
 	public function defaultMethod(): Method { return Welcome::make(); }
 
-	public function onLoadLanguage(): void { $this->loadLanguage('lang/linkuup'); }
+	public function onLoadLanguage(): void { $this->loadLanguage('lang/linkuup')->loadLanguage('lang/start'); }
 
 	##############
 	### Config ###
@@ -111,6 +111,7 @@ final class Module_LinkUUp extends GDO_Module
 	{
 		return [
 			GDT_Url::make('lup_app_url')->initial('https://app.www.linkuup.de/')->allowAll(),
+			GDT_Checkbox::make('lup_start_page')->initial('1'), # Scroll journey as start page? Off shows the previous welcome page.
 			GDT_Checkbox::make('lup_guest_query')->initial('0'), # Allow guest querie messages
 			GDT_Checkbox::make('lup_open_query')->initial('1'), # No near check for queries
 			GDT_Checkbox::make('lup_only_one_chat')->initial('0'), # Auto part all channels before join another room?
@@ -448,6 +449,8 @@ final class Module_LinkUUp extends GDO_Module
 	{
 		GDT_Redirect::to($this->cfgAppUrl());
 	}
+
+	public function cfgStartPage(): bool { return (bool)$this->getConfigValue('lup_start_page'); }
 
 	public function cfgAppUrl()
     {

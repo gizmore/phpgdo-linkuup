@@ -8,6 +8,12 @@ if (!\GDO\LinkUUp\BackendLayout::supports($me)) {
     return;
 }
 
+// The start page is a complete page of its own.
+if (null !== ($start = \GDO\LinkUUp\StartPage::render($me, $page))) {
+    echo $start;
+    return;
+}
+
 use GDO\Core\Javascript;
 use GDO\Core\Website;
 use GDO\Language\Trans;
