@@ -13,7 +13,7 @@ $appURL = htmlspecialchars($module->cfgAppUrl(), ENT_QUOTES, 'UTF-8');
 	<svg class="lup-scroll-map" aria-hidden="true"><path class="lup-scroll-track"/><path class="lup-scroll-light"/></svg><span class="lup-scroll-traveller" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M12 1C5 1 1 6 1 12c0 8 11 19 11 19s11-11 11-19C23 6 19 1 12 1Z"/><circle cx="12" cy="12" r="4"/></svg></span>
 	<section class="lup-arrival-hero">
 		<div class="lup-arrival-brand"><b>link<span>uup</span></b><small>BEGEGNUNGEN IN DEINER NÄHE</small></div>
-		<div class="lup-arrival-copy"><p class="lup-arrival-kicker"><i class="fas fa-map-marker-alt"></i> DEIN NÄCHSTER MOMENT IST NAH</p><h1>Das Leben findet<br><em>nicht im Feed</em> statt.</h1><p class="lup-intro">Entdecke Orte in deiner Nähe. Finde, was zu dir passt. Und mach aus einem freien Abend eine echte Begegnung.</p><div class="lup-arrival-actions"><a href="<?=$appURL?>"><i class="fas fa-map-marker-alt"></i> LinkUUp öffnen</a><a href="#lup-arrival-journey" data-lup-scroll>So funktioniert’s <i class="fas fa-arrow-down"></i></a></div></div>
+		<div class="lup-arrival-copy"><p class="lup-arrival-kicker"><i class="fas fa-map-marker-alt"></i> DEIN NÄCHSTER MOMENT IST NAH</p><h1>Das Leben findet<br><em>nicht im Feed</em> statt.</h1><p class="lup-intro">Entdecke Orte in deiner Nähe. Finde, was zu dir passt. Und mach aus einem freien Abend eine echte Begegnung.</p><div class="lup-arrival-actions"><a href="<?=$appURL?>"><i class="fas fa-map-marker-alt"></i> LinkUUp öffnen</a><a href="#lup-arrival-categories" data-lup-scroll>So funktioniert’s <i class="fas fa-arrow-down"></i></a></div></div>
 		<div class="lup-place-scene lup-city-scene" role="img" aria-label="Acht Orte in den LinkUUp-Kategoriefarben, verbunden durch einen gemeinsamen Weg."><svg class="lup-neighbourhood" viewBox="0 0 560 440" aria-hidden="true"><defs><linearGradient id="city-floor" x2="1" y2="1"><stop stop-color="#3e3958"/><stop offset="1" stop-color="#171d2d"/></linearGradient></defs><path d="M20 290 285 140 548 280 285 425Z" fill="url(#city-floor)" stroke="#b6a0d433"/><path d="M20 290 285 425 548 280v12L285 438 20 302Z" fill="#0d1220"/><path class="lup-city-road" d="M103.76 199.4 C166.76 221.4 166.76 247.76 229.76 225.76 C292.76 247.76 292.76 222.76 355.76 200.76 C418.76 222.76 418.76 229.4 481.76 207.4 C481.76 229.4 481.76 407.76 481.76 385.76 C418.76 407.76 418.76 381.4 355.76 359.4 C292.76 381.4 292.76 390.76 229.76 368.76 C166.76 390.76 166.76 399.76 103.76 377.76"/><path class="lup-hero-route" d="M103.76 199.4 C166.76 221.4 166.76 247.76 229.76 225.76 C292.76 247.76 292.76 222.76 355.76 200.76 C418.76 222.76 418.76 229.4 481.76 207.4 C481.76 229.4 481.76 407.76 481.76 385.76 C418.76 407.76 418.76 381.4 355.76 359.4 C292.76 381.4 292.76 390.76 229.76 368.76 C166.76 390.76 166.76 399.76 103.76 377.76"/><circle class="lup-map-runner" cx="85" cy="335" r="0"/><g class="lup-city-building" style="--building-color:#edb47f" transform="translate(48 145) scale(.68)"><g class="lup-building-body" data-door-y="80.0">
  <defs><linearGradient id="shop-0" x2="0" y2="1"><stop stop-color="#edb47f" stop-opacity=".65"/><stop offset="1" stop-color="#edb47f" stop-opacity=".22"/></linearGradient></defs>
  <ellipse cx="57" cy="108" rx="72" ry="25" fill="#050a15" opacity=".4"/>
@@ -153,23 +153,6 @@ $appURL = htmlspecialchars($module->cfgAppUrl(), ENT_QUOTES, 'UTF-8');
  <text x="52" y="168" text-anchor="middle" fill="#a9b6f9">Städte</text></g><circle class="lup-city-anchor" data-route="4" cx="82" cy="107" r="2" fill="transparent"/></g></svg><span class="lup-place-caption">Ein Weg. Viele Möglichkeiten.</span></div>
 	</section>
 
-	<section id="lup-arrival-journey" class="lup-arrival-journey">
-		<div class="lup-journey-stage">
-        <header><p>DEINE WELT. DEIN NÄCHSTER SCHRITT.</p><h2>Eine ganze Welt.<br><em>Ein Ort für dich.</em></h2><p class="lup-world-intro">Aus Möglichkeiten wird ein Ziel. Und aus einem Ort wird eine echte Begegnung.</p></header>
-        <div class="lup-journey-space">
-            <div class="lup-world-halo"></div>
-            <div class="lup-world-orbit orbit-a"></div><div class="lup-world-orbit orbit-b"></div>
-            <div class="lup-world-carrier" aria-hidden="true">
-                <svg class="lup-world-pin" viewBox="0 0 200 270"><defs><linearGradient id="lup-pin-gradient" x2="1" y2="1"><stop stop-color="#b3a0ff"/><stop offset="1" stop-color="#45bbeb"/></linearGradient></defs><path fill="url(#lup-pin-gradient)" d="M100 10C50 10 10 50 10 100c0 68 90 155 90 155s90-87 90-155c0-50-40-90-90-90Z"/><circle cx="100" cy="98" r="39" fill="#171b35"/></svg>
-                <div class="lup-world-sphere" data-atlas-url="<?=htmlspecialchars($module->wwwPath('www/img/linkuup-globe-atlas.webp'), ENT_QUOTES, 'UTF-8')?>" data-zoom-url="<?=htmlspecialchars($module->wwwPath('www/img/linkuup-globe-zoom.webp'), ENT_QUOTES, 'UTF-8')?>"><div class="lup-world-rotation"></div><div class="lup-world-shade"></div><div class="lup-world-rim"></div></div>
-            </div>
-            <a class="lup-world-invitation" href="#lup-arrival-categories" data-lup-scroll><span class="lup-invitation-copy"><small>DEIN NÄCHSTER SCHRITT</small><strong>Finde deinen Ort</strong></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
-        </div>
-        <ol class="lup-arrival-flow"><li><i class="fas fa-globe-europe"></i><div><h3>Entdecke deine Welt</h3><p>Was gibt es direkt um dich herum?</p></div></li><li><i class="fas fa-shoe-prints"></i><div><h3>Mach den ersten Schritt</h3><p>Finde einen Ort, der zu dir passt.</p></div></li><li><i class="fas fa-map-marker-alt"></i><div><h3>Komm wirklich an</h3><p>Dein Ziel führt ins echte Leben.</p></div></li></ol>
-		<a class="lup-arrival-next" href="#lup-arrival-categories" data-lup-scroll><span>Kategorien ansehen</span><i class="fas fa-arrow-down"></i></a>
-		</div>
-	</section>
-
 	<section id="lup-arrival-categories" class="lup-arrival-categories">
 		<header class="lup-arrival-section-head"><p>ORTE MIT KONTEXT</p><h2>Finde den Ort,<br>der zu dir passt.</h2><details class="lup-arrival-more"><summary>Mehr erfahren <i class="fas fa-plus"></i></summary><p>Die Kategorien zeigen nicht nur einen Namen: Sie machen auf einen Blick klar, welche Art von Begegnung dich dort erwartet.</p></details></header>
 		<div class="lup-destinations" aria-label="Ortskategorien">
@@ -189,7 +172,24 @@ $appURL = htmlspecialchars($module->cfgAppUrl(), ENT_QUOTES, 'UTF-8');
 		<?php endforeach; ?>
 		</div>
 		<div class="lup-destination-story" aria-live="polite"><span class="lup-story-orbit" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span><p><small>DEIN ORT. DEINE BEGEGNUNG.</small><strong>Bar</strong><span>Erst ankommen. Dann im Chat die Menschen vor Ort kennenlernen.</span></p><a href="<?=$appURL?>" aria-label="Orte in LinkUUp entdecken"><span>Orte entdecken</span><i class="fas fa-arrow-right"></i></a></div>
-		<a class="lup-arrival-next" href="#lup-arrival-principles" data-lup-scroll><span>Weiter zu „Auf deine Art“</span><i class="fas fa-arrow-down"></i></a>
+		<a class="lup-arrival-next" href="#lup-arrival-journey" data-lup-scroll><span>Weiter zur Welt</span><i class="fas fa-arrow-down"></i></a>
+	</section>
+
+	<section id="lup-arrival-journey" class="lup-arrival-journey">
+		<div class="lup-journey-stage">
+        <header><p>DEINE WELT. DEIN NÄCHSTER SCHRITT.</p><h2>Eine ganze Welt.<br><em>Ein Ort für dich.</em></h2><p class="lup-world-intro">Aus Möglichkeiten wird ein Ziel. Und aus einem Ort wird eine echte Begegnung.</p></header>
+        <div class="lup-journey-space">
+            <div class="lup-world-halo"></div>
+            <div class="lup-world-orbit orbit-a"></div><div class="lup-world-orbit orbit-b"></div>
+            <div class="lup-world-carrier" aria-hidden="true">
+                <svg class="lup-world-pin" viewBox="0 0 200 270"><defs><linearGradient id="lup-pin-gradient" x2="1" y2="1"><stop stop-color="#b3a0ff"/><stop offset="1" stop-color="#45bbeb"/></linearGradient></defs><path fill="url(#lup-pin-gradient)" d="M100 10C50 10 10 50 10 100c0 68 90 155 90 155s90-87 90-155c0-50-40-90-90-90Z"/><circle cx="100" cy="98" r="39" fill="#171b35"/></svg>
+                <div class="lup-world-sphere" data-atlas-url="<?=htmlspecialchars($module->wwwPath('www/img/linkuup-night-earth.jpg'), ENT_QUOTES, 'UTF-8')?>" data-zoom-url="<?=htmlspecialchars($module->wwwPath('www/img/linkuup-globe-zoom.webp'), ENT_QUOTES, 'UTF-8')?>"><div class="lup-world-rotation"></div><div class="lup-world-shade"></div><div class="lup-world-rim"></div></div>
+            </div>
+            <a class="lup-world-invitation" href="#lup-arrival-principles" data-lup-scroll><span class="lup-invitation-copy"><small>DEIN NÄCHSTER SCHRITT</small><strong>Deine Entscheidung</strong></span><i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+        </div>
+        <ol class="lup-arrival-flow"><li><i class="fas fa-globe-europe"></i><div><h3>Entdecke deine Welt</h3><p>Was gibt es direkt um dich herum?</p></div></li><li><i class="fas fa-shoe-prints"></i><div><h3>Mach den ersten Schritt</h3><p>Finde einen Ort, der zu dir passt.</p></div></li><li><i class="fas fa-map-marker-alt"></i><div><h3>Komm wirklich an</h3><p>Dein Ziel führt ins echte Leben.</p></div></li></ol>
+		<a class="lup-arrival-next" href="#lup-arrival-principles" data-lup-scroll><span>Weiter zu deinen Möglichkeiten</span><i class="fas fa-arrow-down"></i></a>
+		</div>
 	</section>
 
 	<section id="lup-arrival-principles" class="lup-arrival-principles"><div class="lup-arrival-principles-copy"><p>DEIN RAUM. DEINE ENTSCHEIDUNG.</p><h2>Echte Orte.<br>Klare Kontrolle.</h2></div><div class="lup-arrival-principles-list lup-arrival-principle-flow"><div><i class="fas fa-map-pin"></i><span><b>Vor Ort</b><small>Nur, wo du bist.</small></span></div><div><i class="fas fa-user-shield"></i><span><b>Deine Wahl</b><small>Du bestimmst.</small></span></div><div><i class="fas fa-heart"></i><span><b>Respekt</b><small>Echt. Freiwillig.</small></span></div></div></section>
@@ -206,25 +206,43 @@ $appURL = htmlspecialchars($module->cfgAppUrl(), ENT_QUOTES, 'UTF-8');
  <path d="M0 406H800" stroke="#9e9cae" stroke-width="2" stroke-dasharray="28 24" opacity=".45"/>
  <path d="M0 345H800" stroke="#918c99" stroke-width="15"/>
  <g opacity=".3" fill="#50596c" stroke="#9fa4b544"><path d="M0 130h150v200H0Z"/><path d="M665 95h135v235H665Z"/><path d="M22 158h40v60H22Zm64 0h40v60H86Zm601-33h35v72h-35Zm56 0h35v72h-35Z" fill="#1a2636"/></g>
- <g class="lup-street-block" data-center-x="410" data-center-y="340">
-  <ellipse cx="405" cy="343" rx="260" ry="17" fill="#050c18" opacity=".35"/>
-  <path d="M175 94 206 72H642V322l-32 20H175Z" fill="#645e62"/>
-  <rect x="175" y="94" width="435" height="245" rx="3" fill="url(#lup-cafe-wall)"/>
-  <path d="M165 89H620v15H165Z" fill="#d6c6b0"/><path d="M180 113H606" stroke="#ecdfc933" stroke-width="2"/>
-  <rect x="194" y="123" width="398" height="43" rx="3" fill="#263b3d"/>
-  <text x="393" y="152" text-anchor="middle" fill="#efe2ca" style="font:500 23px Georgia,serif;letter-spacing:8px">CAFÉ</text>
-  <rect x="195" y="183" width="115" height="134" fill="url(#lup-cafe-glass)" stroke="#e2d1b7" stroke-width="5"/>
-  <rect x="478" y="183" width="112" height="134" fill="url(#lup-cafe-glass)" stroke="#e2d1b7" stroke-width="5"/>
-  <path d="M252 184v132M533 184v132M196 227h112m171 0h110" stroke="#cdbb9e" stroke-width="3"/>
-  <rect x="352" y="184" width="80" height="154" fill="#263c44" stroke="#dcc9aa" stroke-width="5"/>
-  <path d="M362 196h60v93h-60Z" fill="url(#lup-cafe-glass)"/><path d="M418 278v17" stroke="#d5bb8d" stroke-width="4"/>
-  <path d="M185 176H601l13 32H173Z" fill="#465b50"/><path d="M173 208H614v12H173Z" fill="#31483e"/>
-  <path d="M215 176l-5 32m51-32-2 32m51-32v32m51-32 2 32m51-32 4 32m51-32 7 32m51-32 8 32m41-32 9 32" stroke="#bfbeaa" stroke-width="16" opacity=".65"/>
-  <path d="M332 340h120" stroke="#d2c1aa" stroke-width="8"/>
-  <g stroke="#9b8c79" stroke-width="4" fill="#b8a58b"><ellipse cx="270" cy="320" rx="28" ry="7"/><path d="M270 324v20m-18-13-7 17m43-17 7 17"/><ellipse cx="510" cy="320" rx="28" ry="7"/><path d="M510 324v20m-18-13-7 17m43-17 7 17"/></g>
-  <g fill="#688e78"><ellipse cx="170" cy="285" rx="17" ry="30"/><ellipse cx="623" cy="285" rx="17" ry="30"/></g><path d="M156 306h28l-4 30h-20Zm453 0h28l-4 30h-20Z" fill="#797485"/>
- </g>
- <path class="lup-finale-route" d="M35 375H300Q340 375 365 350L390 338" fill="none" stroke="#c6b5ee" stroke-width="3" stroke-linecap="round"/>
+ <g class="lup-street-block" data-center-x="390" data-center-y="338">
+ <defs>
+  <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#ffe2b7"/><stop offset="1" stop-color="#c08c69"/></linearGradient>
+  <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#8f4637"/><stop offset=".46" stop-color="#ffbf6d"/><stop offset="1" stop-color="#b96545"/></linearGradient>
+  <pattern id="stripes" width="38" height="52" patternUnits="userSpaceOnUse"><rect width="38" height="52" fill="#ffebbf"/><rect width="19" height="52" fill="#ad4838"/></pattern>
+  <g id="bay">
+   <path d="M0 316V224a65 62 0 0 1 130 0V316Z" stroke="#1b3741" stroke-width="8" fill="url(#glow)"/>
+   <path d="M65 177v39" stroke="#533a31" stroke-width="2"/><circle cx="65" cy="219" r="13" fill="#ffefac"/>
+   <path d="M10 308v-25q3-24 32-13l9 38m33 0 9-38q29-11 30 18v20" fill="#452f39"/>
+   <g fill="#452f39"><circle cx="27" cy="256" r="12"/><circle cx="105" cy="253" r="13"/></g>
+   <path d="M41 280h50m-27 0v30M47 307h35" stroke="#432f36" stroke-width="6"/>
+   <path d="M47 270h12v8H47Zm24 0h12v8H71Z" fill="#fff3cd"/>
+   <path d="M0 231h130M42 314V184m46 130V184" stroke="#1e3941" stroke-width="5"/>
+   <path d="M5 234h30L6 282Zm91 0h28l-28 60Z" fill="#ffefda" opacity=".19"/>
+  </g>
+  <g id="tree"><path d="M0 314v-75" stroke="#75483b" stroke-width="8"/><g fill="#267260"><ellipse cy="235" rx="26" ry="43"/><circle cx="-16" cy="253" r="18"/></g><ellipse cx="-8" cy="221" rx="14" ry="23" fill="#65a36c"/><path d="M-25 300H25L18 340H-18Z" fill="#a45743"/><path d="M-27 301H27" stroke="#eeaa79" stroke-width="8"/></g>
+ </defs>
+ <ellipse cx="395" cy="340" rx="305" ry="17" fill="#060d1b" opacity=".4"/>
+ <path d="M133 339V76L163 49H675V313L646 339Z" fill="#775761"/>
+ <path d="M133 76H646V339H133Z" fill="url(#stone)"/>
+ <path d="M124 78H654L683 50H155Z" fill="#425771"/>
+ <path d="M122 80H655M126 93H651M133 323H646" stroke="#ffe8c8" stroke-width="9"/>
+ <path d="M150 101H629V155H150Z" fill="#143d41"/>
+ <text x="390" y="139" text-anchor="middle" fill="#ffdfae" style="font:500 32px Georgia,serif;letter-spacing:10px">CAFÉ</text>
+ <path d="M180 127h120m175 0h120" stroke="#c6a674" stroke-width="2"/>
+ <use href="#bay" x="172"/><use href="#bay" x="478"/>
+ <g transform="translate(209 279)" fill="#462e38" stroke="#462e38" stroke-linecap="round"><g class="cafe-wave"><path d="M0 0Q15 6 17-22" fill="none" stroke-width="8"/><ellipse cx="17" cy="-23" rx="5" ry="7"/><path d="M14-26l-3-7m6 6v-8m3 9 2-7" stroke-width="3"/></g></g>
+ <rect x="332" y="173" width="116" height="163" fill="url(#glow)" stroke="#17363b" stroke-width="9"/>
+ <path d="M341 285H440V334H341Z" fill="#613833"/>
+ <path d="M341 285H440" stroke="#301f29" stroke-width="9"/>
+ <g class="classic-door"><rect x="337" y="179" width="106" height="157" fill="#17454a"/><rect x="347" y="194" width="86" height="101" fill="url(#glow)"/><path d="M390 192v104m-44-66h89" stroke="#17454a" stroke-width="5"/><path d="M430 264v18" stroke="#ffe695" stroke-width="5" stroke-linecap="round"/></g>
+ <path d="M151 154H629L653 190H127Z" fill="url(#stripes)"/><rect x="127" y="188" width="526" height="11" rx="4" fill="url(#stripes)"/>
+ <path d="M127 199H653" stroke="#643e39" stroke-width="3"/>
+ <use href="#tree" x="133"/><use href="#tree" x="647"/>
+ <path d="M329 336h122" stroke="#ffe3c3" stroke-width="6"/>
+</g>
+<path class="lup-finale-route" d="M35 375H300Q340 375 365 350L390 338" fill="none" stroke="#c6b5ee" stroke-width="3" stroke-linecap="round"/>
  <circle class="lup-place-pulse" cx="390" cy="330" r="32" fill="#c6b5ee" fill-opacity=".15"/>
 </svg><div class="lup-finale-chat"><span>CHAT AM ORT</span><b>Schön, dass du da bist.</b><small>Ein Gespräch beginnt mit einem Hallo.</small><div><i></i><i></i><i></i></div></div></div>
    </div>
