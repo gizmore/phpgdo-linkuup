@@ -4,9 +4,29 @@
  const root=document.documentElement;
  const team=root.classList.contains('lup-backend-ui');
  const key=team?'linkuup.backend.theme':'linkuup.app.theme';
+ const preference=window.LinkUUpTheme||{
+  read(){try{return localStorage.getItem(key)}catch{return null}},
+  save(value){try{localStorage.setItem(key,value)}catch{}}
+ };
  const attr=team?'lupTheme':'theme';
  const mode=()=>root.dataset[attr]==='light'?'light':'dark';
  const controls=new Set();
+ let transition=null, requested=null;
+ // Compute one organic outline per tap. Interpolating equal-length polygons
+ // keeps the wave centred on the switch without a per-frame script.
+ function inkSpread(box){
+  const x=box.left+box.width/2, y=box.top+box.height/2;
+  const origin=x+'px '+y+'px';
+  const far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const edge=Array.from({length:96},(_,i)=>{
+   const a=i*Math.PI/48;
+   const radius=far*1.25*(1+.085*Math.sin(3*a)+.065*Math.cos(5*a)+.045*Math.sin(8*a));
+   return (x+radius*Math.cos(a)).toFixed(2)+'px '+(y+radius*Math.sin(a)).toFixed(2)+'px';
+  });
+  root.style.setProperty('--lup-origin',origin);
+  root.style.setProperty('--lup-ink-start','polygon('+edge.map(()=>origin).join(',')+')');
+  root.style.setProperty('--lup-ink-end','polygon('+edge.join(',')+')');
+ }
  const labels={
   de:['Nachtmodus','Zum Tagmodus','Zum Nachtmodus'],en:['Night mode','Switch to day','Switch to night'],
   es:['Modo nocturno','Cambiar al día','Cambiar a la noche'],fr:['Mode nuit','Passer en mode jour','Passer en mode nuit'],
@@ -54,13 +74,31 @@
    btn.setAttribute('aria-checked',String(night));
    btn.title=copy[night?1:2];
   }
-  if(!team)document.querySelector('meta[name="theme-color"]')?.setAttribute('content',night?'#0d1d35':'#eef7ff');
+  document.querySelector('meta[name="color-scheme"]')?.setAttribute('content',night?'dark':'light');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',night?'#0d1d35':'#eef7ff');
  }
- function select(value,save){
+ function select(value){
   if(!['dark','light'].includes(value))return;
   root.dataset[attr]=value;
-  if(save)try{localStorage.setItem(key,value)}catch{}
   reflect();
+ }
+ function clearCapture(){
+  transition=null;
+  root.classList.remove('lup-turning');
+  for(const name of ['--lup-origin','--lup-ink-start','--lup-ink-end'])root.style.removeProperty(name);
+ }
+ function interrupt(){
+  if(!transition)return;
+  const previous=transition;
+  clearCapture();
+  previous.skipTransition();
+ }
+ function refresh(){
+  const choice=preference.read();
+  if(!['dark','light'].includes(choice)||choice===(requested||mode()))return;
+  requested=null;
+  interrupt();
+  select(choice);
  }
  function mount(btn,lang){
   const copy=labels[(lang||root.lang||'de').slice(0,2).toLowerCase()]||labels.en;
@@ -73,28 +111,68 @@
   controls.add(entry);reflect();
   let pulse,arc;
   btn.onclick=()=>{
-   select(mode()==='light'?'dark':'light',true);
+   const toNight=(requested||mode())==='light';
+   const next=toNight?'dark':'light';
+   const moving=!matchMedia('(prefers-reduced-motion: reduce)').matches&&btn.animate;
+   // Do not lose a tap if navigation starts before the snapshot callback.
+   preference.save(next);
+   const interrupted=!!transition;
+   interrupt();
+   requested=next;
+   const update=()=>{
+    if(requested!==next)return;
+    requested=null;
+    select(next);
+   };
+   if(moving && document.startViewTransition && !interrupted && !document.hidden){
+    try{
+     inkSpread(btn.getBoundingClientRect());
+     root.classList.add('lup-turning');
+     const capture=document.startViewTransition(()=>{
+      if(transition===capture)update();
+     });
+     transition=capture;
+     const finish=()=>{
+      if(transition!==capture)return;
+      update();
+      clearCapture();
+     };
+     capture.ready.catch(()=>{}); // Skipping a transition rejects ready.
+     capture.finished.then(finish,finish);
+    }catch{
+     clearCapture();
+     update();
+    }
+   }else update();
    pulse?.cancel();arc?.cancel();
-   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&btn.animate){
+   if(moving){
     arc=btn.querySelector('.sky-arc').animate([{transform:'translateY(0)'},{transform:'translateY(17px)'},{transform:'translateY(0)'}],{duration:680,easing:'ease-in-out'});
     const horizon=document.createElement('div');
-    horizon.className='lup-sunset-wash';
+    horizon.className='lup-sunset-wash '+(toNight?'to-night':'to-day');
     horizon.setAttribute('aria-hidden','true');
     document.querySelector('.lup-sunset-wash')?.remove();
     document.body.append(horizon);
-    const wash=horizon.animate([{opacity:0},{opacity:1,offset:.34},{opacity:0}],{duration:680});
+    const from=toNight?1:-1;
+    const wash=horizon.animate([
+     {opacity:0,transform:'translateX('+(-from*30)+'%)'},
+     {opacity:1,transform:'translateX(0)',offset:.42},
+     {opacity:0,transform:'translateX('+(from*30)+'%)'}
+    ],{duration:680,easing:'ease-in-out'});
     wash.onfinish=wash.oncancel=()=>horizon.remove();
     pulse=btn.querySelector('.sky-dusk').animate([{opacity:0},{opacity:1,offset:.46},{opacity:0}],{duration:680,easing:'ease-in-out'});
    }
   };
   return ()=>{controls.delete(entry);pulse?.cancel();arc?.cancel();btn.onclick=null;};
  }
- addEventListener('storage',e=>{if(e.key===key)select(e.newValue||'dark',false)});
+ addEventListener('storage',e=>{
+  if(e.key===key||e.key==='linkuup.theme'||e.key===null)refresh();
+ });
+ addEventListener('pageshow',refresh);
+ addEventListener('focus',refresh);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+ select(preference.read()||mode());
  if(team)window.LinkUUpSky={mount};
  else{
-  let saved;
-  try{saved=localStorage.getItem(key)}catch{}
-  select(saved||'dark',false);
   if(!customElements.get('lup-horizon')){
    customElements.define('lup-horizon',class extends HTMLElement{
     connectedCallback(){

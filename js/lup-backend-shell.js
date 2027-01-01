@@ -596,6 +596,7 @@
         // Use the app's static line icons; retain the original anchors and permissions.
         const drawerIcons = {"discover": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M16 8l-3 5-5 3 3-5Z\"/></svg>", "friends": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M17 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4\"/></svg>", "settings": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2\"/></svg>", "account": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 21v-2a8 8 0 0 1 16 0v2 M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8\"/></svg>", "credits": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 6h17v14H3Z M3 6V4h14 M15 11h6v5h-6Z\"/></svg>", "gastro": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 3h7v18H4Z M14 3h6v18h-6 M6 7h3 M6 11h3 M16 7h2 M16 11h2\"/></svg>", "private-messages": "<svg class=\"lup-nav-line-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M4 4h16v12H9l-5 4Z\"/></svg>"};
         const extraPaths = {
+            app:'M20 12H4m7-7-7 7 7 7',
             login:'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4 M3 12h12m-5-5 5 5-5 5',
             register:'M14 20v-1a6 6 0 0 0-12 0v1 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 11h6m-3-3v6',
             avatar:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M6 18q6-7 12 0',
@@ -603,7 +604,7 @@
         Object.entries(extraPaths).forEach(([key,path])=>{drawerIcons[key]='<svg class="lup-nav-line-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+path+'"/></svg>';});
         drawer.querySelectorAll('#leftnav a,.lup-drawer-manage a').forEach(link => {
             const route = new URL(link.href).pathname.toLowerCase();
-            const key = /logout/.test(route) ? 'logout' : /login/.test(route) ? 'login' :
+            const key = link.classList.contains('lup-drawer-return') ? 'app' : /logout/.test(route) ? 'logout' : /login/.test(route) ? 'login' :
                 /register/.test(route) ? 'register' : /avatar/.test(route) ? 'avatar' : /gallery/.test(route) ? 'gallery' : /news/.test(route) ? 'news' : /paymentcredits/.test(route) ? 'credits' : /friends/.test(route) ? 'friends' : /account/.test(route) ? 'settings' : /operator|gastro|roomadmin/.test(route) ? 'gastro' : /profile/.test(route) ? 'account' : /message|chat/.test(route) ? 'private-messages' : 'discover';
             const holder = document.createElement('span');
             holder.className = 'gdo-icon';
@@ -616,7 +617,8 @@
         });
         drawer.querySelectorAll('a[href]').forEach(link => {
             const target = new URL(link.href);
-            const current = target.pathname === location.pathname || (document.querySelector('.lup-arrival') && target.pathname.includes('linkuup.welcome'));
+            const current = !link.classList.contains('lup-drawer-return') && target.origin === location.origin &&
+                (target.pathname === location.pathname || (document.querySelector('.lup-arrival') && target.pathname.includes('linkuup.welcome')));
             if (current && !link.closest('.gdo-lang-switch')) link.setAttribute('aria-current', 'page');
         });
         const shade = document.createElement('button');

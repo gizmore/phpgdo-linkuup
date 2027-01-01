@@ -454,7 +454,12 @@ final class Module_LinkUUp extends GDO_Module
 
 	public function hookUserLoggedOut(GDO_User $user)
 	{
-		GDT_Redirect::to(href('LinkUUp', 'Statistics'));
+		// Statistics is protected. A browser should reach a public page in
+		// one hop; the app checks its rotated HTTP session itself.
+		if (!Application::instance()->isAPI() && Application::instance()->isWebserver())
+		{
+			GDT_Redirect::to(href('Login', 'Form'));
+		}
 	}
 
 	public function hookUserAvtivated(GDO_User $user)

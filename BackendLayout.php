@@ -11,28 +11,20 @@ final class BackendLayout
 {
     public static function supports(?Method $method): bool
     {
-//        if (!$method || Application::$MODE_DETECTED !== GDT::RENDER_WEBSITE ||
-//            Application::instance()->isAPI() || !$method->isSidebarEnabled()) return false;
-        $parts = explode('\\', get_class($method));
-        $module = strtolower($parts[1] ?? '');
-        $name = strtolower($method->getMethodName());
-        $routes = [
-//            'linkuup' => ['welcome', 'main', 'rooms', 'ownerrooms', 'categorylist', 'addcategory', 'editcategory', 'statistics', 'editroom', 'addroom', 'coworkers', 'addcoworker', 'locationmap'],
-//            'account' => ['allsettings', 'settings'],
-//            'user' => ['profile'],
-//            'friends' => ['friendlist', 'request', 'requests', 'requesting'],
-//            'gallery' => ['gallerylist', 'show', 'crud'],
-//            'avatar' => ['gallery'],
-//            'logs' => ['overview'],
-//            'payment' => ['yourorders', 'orders'],
-//            'paymentcredits' => ['ordercredits'],
-//            'address' => ['ownaddresses', 'add', 'edit'],
-//            'login' => ['form'],
-//            'register' => ['form', 'tos'],
-//            'recovery' => ['form', 'change'],
-//            'news' => ['news'],
-//            'core' => ['impressum', 'privacypolicy'],
-        ];
-        return !in_array($name, $routes[$module] ?? [], true);
+        // Pages without an active method and service responses have no drawer.
+        return $method !== null && Application::$MODE_DETECTED === GDT::RENDER_WEBSITE;
+    }
+
+    /** The destination is site configuration, never a request parameter. */
+    public static function appReturnUrl(string $base, bool $settings): ?string
+    {
+        if (!filter_var($base, FILTER_VALIDATE_URL)) return null;
+        $parts = parse_url($base);
+        if (!$parts || empty($parts['host']) ||
+            array_intersect(['user', 'pass', 'query', 'fragment'], array_keys($parts))) return null;
+        $local = in_array($parts['host'], ['127.0.0.1', 'localhost', '[::1]'], true);
+        $scheme = strtolower($parts['scheme'] ?? '');
+        if ($scheme !== 'https' && !($local && $scheme === 'http')) return null;
+        return rtrim($base, '/') . ($settings ? '/#!/account' : '/');
     }
 }

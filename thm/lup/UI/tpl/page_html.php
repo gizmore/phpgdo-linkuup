@@ -21,11 +21,14 @@ use GDO\UI\GDT_Loading;
 use GDO\UI\GDT_Page;
 
 /** @var $page GDT_Page * */
+$isAccountView = $me instanceof \GDO\Account\Method\AllSettings || $me instanceof \GDO\Account\Method\Settings;
+$appReturn = \GDO\LinkUUp\BackendLayout::appReturnUrl(
+    (string)\GDO\LinkUUp\Module_LinkUUp::instance()->cfgAppUrl(), $isAccountView
+);
 $isCreditsView = $me instanceof \GDO\PaymentCredits\Method\OrderCredits;
 $prepareView = $isCreditsView || $me instanceof \GDO\Login\Method\Form ||
     $me instanceof \GDO\Register\Method\Form || $me instanceof \GDO\Recovery\Method\Form ||
-    $me instanceof \GDO\Account\Method\AllSettings ||
-    $me instanceof \GDO\Account\Method\Settings || $me instanceof \GDO\User\Method\Profile ||
+    $isAccountView || $me instanceof \GDO\User\Method\Profile ||
     $me instanceof \GDO\LinkUUp\Method\OperatorApply;
 ?>
 <!DOCTYPE html>
@@ -35,13 +38,43 @@ $prepareView = $isCreditsView || $me instanceof \GDO\Login\Method\Form ||
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title><?=$page->renderTitle()?></title>
     <script>
-    // Keep the first paint in the saved mode, even on slow form pages.
+    // First paint and subsequent visits use the same choice. No account data.
     (() => {
-        let theme = 'dark';
-        try {
-            if (localStorage.getItem('linkuup.backend.theme') === 'light') theme = 'light';
-        } catch {} // No storage: switching still works for the current page.
-        document.documentElement.dataset.lupTheme = theme;
+        const root = document.documentElement;
+        const team = root.classList.contains('lup-backend-ui');
+        const legacyKey = team ? 'linkuup.backend.theme' : 'linkuup.app.theme';
+        const shared = location.protocol === 'https:' &&
+            ['app.www.linkuup.de', 'backend.www.linkuup.de'].includes(location.hostname);
+        function read() {
+            if (shared) {
+                try {
+                    const value = document.cookie.match(/(?:^|;\s*)linkuup_theme=(light|dark)(?:;|$)/);
+                    if (value) return value[1];
+                } catch {}
+            }
+            try {
+                for (const key of ['linkuup.theme', legacyKey]) {
+                    const value = localStorage.getItem(key);
+                    if (value === 'light' || value === 'dark') return value;
+                }
+            } catch {}
+            return null;
+        }
+        function save(value) {
+            if (value !== 'light' && value !== 'dark') return;
+            if (shared) {
+                try {
+                    document.cookie = 'linkuup_theme=' + value +
+                        '; Domain=www.linkuup.de; Path=/; Max-Age=15552000; Secure; SameSite=Lax';
+                } catch {}
+            }
+            try {
+                localStorage.setItem('linkuup.theme', value);
+                localStorage.setItem(legacyKey, value);
+            } catch {}
+        }
+        window.LinkUUpTheme = {read, save};
+        root.dataset[team ? 'lupTheme' : 'theme'] = read() || 'dark';
     })();
     </script>
     <style>
@@ -67,6 +100,12 @@ $prepareView = $isCreditsView || $me instanceof \GDO\Login\Method\Form ||
     <!-- Sidebar-->
     <aside class="border-end bg-body-tertiary" id="sidebar-wrapper" aria-label="<?=t('menu')?>">
         <ul id="leftnav" class="list-group list-group-flush">
+            <?php if ($appReturn !== null): ?>
+                <li class="list-group-item list-group-item-action">
+                    <a class="lup-drawer-return" href="<?=htmlspecialchars($appReturn, ENT_QUOTES, 'UTF-8')?>"
+                       referrerpolicy="no-referrer"><?=t('lup_back_to_app')?></a>
+                </li>
+            <?php endif; ?>
 			<?php
 			foreach ($page->leftBar()->getFields() as $gdt) : ?>
                 <li class="list-group-item list-group-item-action"><?=$gdt->renderHTML()?></li>
